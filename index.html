@@ -1,20 +1,106 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kutty AI</title>
 <style>
-body{background:#0f2a2f;color:#e6f5f0;font:1.1rem/1.6 system-ui,sans-serif;text-align:center;margin:0;padding:3rem 1.25rem}
-h1{font-size:4rem;margin:0}
-a{display:inline-block;background:#ffd34d;color:#10343a;font-weight:bold;text-decoration:none;padding:.9rem 2rem;border-radius:2rem;margin:2rem 0}
+  :root {
+    --bg1: #0f0c29;
+    --bg2: #302b63;
+    --bg3: #24243e;
+    --accent: #8b5cf6;
+    --accent2: #22d3ee;
+    --text: #f1f5f9;
+    --muted: #a5b4fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+  nav { display: flex; align-items: center; gap: 10px; padding: 8px 0 40px; font-weight: 700; font-size: 1.15rem; }
+  .logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center; font-size: 1.2rem;
+  }
+  .hero { text-align: center; padding: 20px 0 50px; }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(139, 92, 246, .2); border: 1px solid rgba(139, 92, 246, .5);
+    color: var(--muted); font-size: .85rem; margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 9vw, 4.5rem); line-height: 1.1; margin-bottom: 16px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { font-size: 1.1rem; color: #cbd5e1; max-width: 520px; margin: 0 auto 32px; }
+  .btn {
+    display: inline-block; padding: 16px 36px; border-radius: 14px; text-decoration: none;
+    font-weight: 700; font-size: 1.1rem; color: #fff;
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, .45);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(139, 92, 246, .6); }
+  .note { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 30px; }
+  .card {
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px; padding: 24px; backdrop-filter: blur(8px);
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .icon { font-size: 2rem; margin-bottom: 10px; }
+  .card h3 { margin-bottom: 6px; }
+  .card p { color: #cbd5e1; font-size: .95rem; }
+  footer { text-align: center; margin-top: 60px; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
-<h1>Kutty AI</h1>
-<p>Sriram uruvaakkina chinna chatbot.</p>
-<p>Tamil, English, Thanglish-la pesalaam.</p>
-<a href="https://kutty-ai-app-mqvro1.streamlit.app/">Chat pannunga</a>
-<p>Chat panna password venum.</p>
+<div class="wrap">
+
+  <nav><div class="logo">🤖</div> Kutty AI</nav>
+
+  <section class="hero">
+    <span class="badge">✨ Unga kutty AI nanban</span>
+    <h1>Kutty AI</h1>
+    <p>Edhu venumnaalum kelunga. Tamil-la, Tanglish-la, English-la, ellathukum Kutty AI ready!</p>
+    <a id="chatBtn" class="btn" href="#">💬 Chat pannunga</a>
+    <div class="note">Mudhal thadavai open aaga konjam neram aagalam ⏳</div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Vegamaana pathil</h3>
+      <p>Ungal kelvikku udane simple-ana pathil kidaikum.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗣️</div>
+      <h3>Tamil + Tanglish</h3>
+      <p>Neenga eppadi pesinaalum purinjukkum.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>Padikka help</h3>
+      <p>Doubts, ideas, writing, edhuvaanalum udhavum.</p>
+    </div>
+  </section>
+
+  <footer>Made with ❤️ by Sriram</footer>
+</div>
+
+<script>
+  // Inga unga Streamlit app link-a paste pannunga (quotes kulla)
+  const CHAT_URL = "https://kutty-ai-app-mqvro1.streamlit.app/";
+  document.getElementById("chatBtn").href = CHAT_URL;
+</script>
 </body>
 </html>
